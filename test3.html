@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Question 2</title>
+<script>
+let timeLeft = 15;
+function startTimer() {
+    const timer = setInterval(function() {
+        document.getElementById('timer').textContent = timeLeft;
+        timeLeft--;
+        if (timeLeft < 0) {
+            clearInterval(timer);
+            submitQ2();
+        }
+    }, 1000);
+}
+function submitQ2() {
+    let score = parseInt(localStorage.getItem('iq_score')) || 0;
+    let ans = document.querySelector('input[name="q2"]:checked');
+    if (ans && ans.value === "B") score++;
+    localStorage.setItem('iq_score', score);
+    window.location.href = 'test4.html';
+}
+</script>
+</head>
+<body onload="startTimer()" style="background:#daa520; font-family:Arial; color:#242424; text-align:center;">
+<h2>Question 3</h2>
+<p><b>Time left: <span id="timer">15</span> seconds</b></p>
+<br>
+<p style="font-size:2em;">What is the next number?</p>
+<p style="font-size:2em;">4,7,11,16,...</p>
+<form style="font-size:24px;">
+<label><input onclick="submitQ2()" type="radio" name="q2" value="A"> 24</label><br>
+<label><input onclick="submitQ2()" type="radio" name="q2" value="B"> 22</label><br>
+<label><input onclick="submitQ2()" type="radio" name="q2" value="C"> 18</label><br>
+<label><input onclick="submitQ2()" type="radio" name="q2" value="D"> 26</label><br>
+</form>
+</body>
+</html>

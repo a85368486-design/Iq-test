@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IQ Test Question</title>
+<script>
+let timeLeft = 15;
+function startTimer() {
+    const timer = setInterval(function() {
+        document.getElementById('timer').textContent = timeLeft;
+        timeLeft--;
+        if (timeLeft < 0) {
+            clearInterval(timer);
+            submitQ1();
+        }
+    }, 1000);
+}
+function submitQ1() {
+    let score = parseInt(localStorage.getItem('iq_score')) || 0;
+    let ans = document.querySelector('input[name="q1"]:checked');
+    if (ans && ans.value === "A") score++;
+    localStorage.setItem('iq_score', score);
+    window.location.href = 'results.html';
+}
+</script>
+</head>
+<body onload="startTimer()" style="background:#daa520; font-family:Arial; color:#242424; text-align:center;">
+<h2>Question 5</h2>
+<p><b>Time left: <span id="timer">15</span> seconds</b></p>
+<p>Find the missing piece</p>
+<img src="C:\Users\windows11\OneDrive\Desktop\iq_test_full_html\test27.png">
+<p>&nbsp;</p>
+<style>
+  .grid { display: grid; grid-template-columns: auto auto auto auto; gap: 10px; }
+  .grid input { display:none; }
+  .grid img { width: 40%; border: 2px solid transparent; cursor: pointer; }
+  .grid input:checked + img { border-color: black; }
+</style>
+<div class="grid">
+  <label>
+    <input onclick="submitQ1()" type="radio" name="q1" value="A">
+    <img src="C:\Users\windows11\OneDrive\Desktop\iq_test_full_html\27-7.png" style="border:2px solid #242424;">
+  </label>
+  <label>
+    <input onclick="submitQ1()" type="radio" name="q1" value="B">
+    <img src="C:\Users\windows11\OneDrive\Desktop\iq_test_full_html\27-6.png" style="border:2px solid #242424;">
+  </label>
+  <label>
+    <input onclick="submitQ1()" type="radio" name="q1" value="C">
+    <img src="C:\Users\windows11\OneDrive\Desktop\iq_test_full_html\27-5.png" style="border:2px solid #242424;">
+  </label>
+  <label>
+    <input onclick="submitQ1()" type="radio" name="q1" value="D">
+    <img src="C:\Users\windows11\OneDrive\Desktop\iq_test_full_html\27-4.png" style="border:2px solid #242424;">
+  </label>
+</div>
+</body>
+</html>
